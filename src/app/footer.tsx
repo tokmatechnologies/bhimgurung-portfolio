@@ -12,7 +12,7 @@ export default function Footer() {
       <div className="portfolio-container grid grid-cols-1 gap-8 border-b border-white/10 pb-14 md:grid-cols-2 md:gap-10 lg:grid-cols-[1.6fr_repeat(3,1fr)]">
         <div className="flex flex-col items-start gap-2.5">
           <Image
-            className="h-8 w-auto"
+            className="h-8 w-auto brightness-0 invert"
             src="/bhim-gurung-logo.png"
             alt="Bhim Gurung"
             width={127}
