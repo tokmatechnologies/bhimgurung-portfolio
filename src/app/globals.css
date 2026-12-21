@@ -762,6 +762,11 @@ body {
   text-wrap: balance;
 }
 
+.section-heading .team-title {
+  font-size: clamp(2rem, 5.4vw, 4.25rem);
+  text-wrap: wrap;
+}
+
 .centered {
   max-width: 780px;
   margin-inline: auto;

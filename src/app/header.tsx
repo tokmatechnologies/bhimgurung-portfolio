@@ -8,7 +8,7 @@ import { contact, socialLinks } from "./site-data";
 const navItems = [
   ["About", "/about"],
   ["Full bio", "/about"],
-  ["Team", "/#team"],
+  ["Team", "/team"],
   ["Services", "/#services"],
   ["Process", "/#process"],
   ["FAQ", "/#faq"],

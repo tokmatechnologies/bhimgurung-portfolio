@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import {
   type CSSProperties,
   type KeyboardEvent,
@@ -9,81 +10,7 @@ import {
   useRef,
   useState,
 } from "react";
-
-const teamMembers = [
-  {
-    name: "Bhim Gurung",
-    role: "Global CEO - Global Business Management Investment Company",
-    photo: "/Bhim-gurung1.jpeg",
-    bio: "Leads Global Business Management Investment Company with a focus on business strategy, investment planning, operations, and community-centered growth.",
-  },
-  {
-    name: "Suman Pokhrel",
-    role: "Chief Finance Officer",
-    photo: "/teams/suman-pokhrel.jpeg",
-    bio: "Oversees financial planning, budgeting, investments, and overall financial management in Dubai, supporting sustainable growth and informed business decisions.",
-  },
-  {
-    name: "Arjun Uprety",
-    role: "Chief Executive Officer at GMIC",
-    photo: "/teams/Arjun-Uprety.jpeg",
-    bio: "Leads the overall strategy, business development, investment initiatives, and operations of Global Business Management and Investment Company Nepal (GMIC Nepal), focusing on growth opportunities and strategic partnerships.",
-  },
-  {
-    name: "Adesh Sangroula",
-    role: "Secretary to Bhim Sir",
-    photo: "/teams/adesh.jpeg",
-    bio: "Provides trusted executive support to Bhim Gurung, coordinating strategic priorities, high-level communications, engagements, and daily operations with professionalism and discretion.",
-  },
-  {
-    name: "Binita Neupane",
-    role: "Realtor",
-    photo: "/teams/2.jpg",
-    bio: "Supports clients throughout the real-estate process, helping them explore opportunities and make informed property decisions.",
-  },
-  {
-    name: "Muna Basnet",
-    role: "Realtor",
-    photo: "/teams/3.jpg",
-    bio: "Works closely with buyers, sellers, and investors to provide attentive guidance across their real-estate needs.",
-  },
-  {
-    name: "Yamuna Achariya",
-    role: "Accountant at GMAS",
-    photo: "/teams/4.jpg",
-    bio: "Supports accurate financial records, reporting, and day-to-day accounting operations at GMAS.",
-  },
-  {
-    name: "Yubaraj Katuwal",
-    role: "CEO of Realty Karma Nepal",
-    photo: "/teams/5.jpg",
-    bio: "Leads Realty Karma Nepal with a focus on real-estate growth, client relationships, and new property opportunities.",
-  },
-  {
-    name: "Khagendra Khusi",
-    role: "Nepali Sahitya News Editor",
-    photo: "/teams/6.jpg",
-    bio: "Guides editorial work for Nepali Sahitya, helping shape and present literary and community-focused content.",
-  },
-  {
-    name: "Sahil Kafle",
-    role: "Senior Video Editor at E-Global",
-    photo: "/teams/7.jpg",
-    bio: "Leads video post-production at E-Global, shaping visual stories through thoughtful editing and creative execution.",
-  },
-  {
-    name: "Binam Pokhrel",
-    role: "Senior Accountant at GMAS",
-    photo: "/teams/9.jpg",
-    bio: "Oversees accounting workflows and supports dependable financial reporting and recordkeeping at GMAS.",
-  },
-  {
-    name: "Bidya Rasaily",
-    role: "Receptionist / Realtor",
-    photo: "/teams/11.png",
-    bio: "Welcomes clients, coordinates inquiries, and supports smooth communication across the real-estate team.",
-  },
-] as const;
+import { getInitials, teamMembers } from "./team-data";
 
 type Progress = {
   left: number;
@@ -219,32 +146,35 @@ export default function TeamSection() {
       id="team"
     >
       <div className="portfolio-container">
-        <div className="section-heading" data-reveal-group>
-          <div className="flex items-start justify-between gap-6">
-            <div>
-              <p className="eyebrow mb-2" data-reveal>
+        <header className="section-heading" data-reveal-group>
+          <div className="flex flex-col border-b border-portfolio-line pb-10 justify-between">
+            <div className="min-w-0">
+              <p className="inline-flex items-center gap-3 text-sm font-medium tracking-[.14em] text-portfolio-accent uppercase" data-reveal>
+                <span className="h-px w-8 bg-portfolio-accent" aria-hidden="true" />
                 Team
               </p>
-              <h2 className="section-title max-w-[36ch] leading-tight" data-reveal>
+              <h2 className="team-title" data-reveal>
                 A hands-on team across
-                <em className="font-medium"> management, investment &amp; community</em>.
+                <em className="font-medium text-portfolio-accent"> management, investment &amp; community</em>.
               </h2>
-            </div>
-
-            <div className="ml-auto hidden min-w-[240px] items-center gap-3 rounded-lg bg-portfolio-accent/6 p-3 pr-4 text-sm text-portfolio-muted sm:flex">
-              <div className="h-10 w-10 shrink-0 rounded-md bg-gradient-to-br from-portfolio-accent to-portfolio-ink/70" aria-hidden="true" />
-              <div>
-                <strong className="block text-portfolio-ink">Our people-first approach</strong>
-                <span className="block text-xs text-portfolio-muted">Experienced across operations, finance and community work.</span>
-              </div>
             </div>
           </div>
 
-          <p className="mt-4 max-w-[56ch] text-[17px] leading-relaxed opacity-90" data-reveal>
-            Bringing operational, financial, and community experience to every
-            client relationship. Hover or tap a card for more details.
-          </p>
-        </div>
+          <div className="mt-10 grid gap-10 min-[900px]:grid-cols-[minmax(0,1fr)_minmax(0,24rem)] min-[900px]:items-center min-[900px]:gap-16" data-reveal-group>
+            <p className="max-w-[60ch] border-l-2 border-portfolio-accent pl-6 text-[17px] leading-relaxed text-portfolio-muted" data-reveal>
+              Bringing operational, financial, and community experience to every
+              client relationship. Hover or tap a card for more details.
+            </p>
+            <div className="flex items-center gap-4 bg-portfolio-paper p-5 pr-6" data-reveal>
+              <div className="h-12 w-12 shrink-0 bg-gradient-to-br from-portfolio-accent to-portfolio-ink/70" aria-hidden="true" />
+              <div>
+                <strong className="block text-[15px] font-medium text-portfolio-ink">Our people-first approach</strong>
+                <span className="mt-0.5 block text-[13px] leading-snug text-portfolio-muted">Experienced across operations, finance and community work.</span>
+              </div>
+            </div>
+          </div>
+        </header>
+
 
         <div ref={carouselRef} data-reveal>
           <div
@@ -272,14 +202,23 @@ export default function TeamSection() {
                     )
                   }
                 >
-                  <Image
-                    src={member.photo}
-                    alt=""
-                    fill
-                    sizes="(max-width: 560px) 82vw, 300px"
-                    quality={90}
-                    className="object-cover object-top"
-                  />
+                  {member.photo ? (
+                    <Image
+                      src={member.photo}
+                      alt=""
+                      fill
+                      sizes="(max-width: 560px) 82vw, 300px"
+                      quality={90}
+                      className="object-cover object-top"
+                    />
+                  ) : (
+                    <div
+                      className="absolute inset-0 grid place-items-center bg-linear-to-br from-portfolio-accent to-portfolio-ink text-6xl font-medium text-white/85"
+                      aria-hidden="true"
+                    >
+                      {getInitials(member.name)}
+                    </div>
+                  )}
 
                   <div
                     className={`pointer-events-none absolute inset-x-0 bottom-0 h-[62%] bg-linear-to-t from-black/85 via-black/40 to-transparent transition-opacity duration-300 ${isOpen ? "opacity-0" : "opacity-100"}`}
@@ -293,7 +232,7 @@ export default function TeamSection() {
                     aria-hidden={!isOpen}
                   >
                     <p className="text-sm leading-[1.6] text-white/95">
-                      {member.bio}
+                      {member.bio ?? member.role}
                     </p>
                   </div>
 
@@ -344,6 +283,13 @@ export default function TeamSection() {
             <p className="sr-only" id="team-carousel-status" aria-live="polite">
               Team member {progress.current} of {teamMembers.length}
             </p>
+            <Link
+              href="/team"
+              className="inline-flex min-h-12 shrink-0 items-center gap-2 border border-portfolio-line px-5 text-[15px] font-medium text-portfolio-ink transition hover:border-portfolio-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-portfolio-accent focus-visible:ring-offset-2"
+            >
+              Show all
+              <ArrowIcon direction="next" />
+            </Link>
             <div className="flex shrink-0 gap-2.5">
               <button
                 type="button"
